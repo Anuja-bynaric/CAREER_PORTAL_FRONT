@@ -6,11 +6,11 @@ import JobSelectionGate from './JobSelection.jsx';
 import LoginForm from './LoginForm.jsx';
 import SetPassword from './SetPassword.Jsx';
 
-const JobDetailView = ({ job, onBack }) => {
+const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: initialUser }) => {
   const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState(null);
-  const [currentView, setCurrentView] = useState('selection');
-  const [user, setUser] = useState(null);
+  const [currentView, setCurrentView] = useState(initialUser ? 'form' : 'selection');
+  const [user, setUser] = useState(initialUser);
   const [isPendingVerification, setIsPendingVerification] = useState(false);
   const [loading, setLoading] = useState(false);
   const [backendToken, setBackendToken] = useState(null);
@@ -32,7 +32,8 @@ const JobDetailView = ({ job, onBack }) => {
 
   const handleLoginSuccess = (userData) => {
     setUser(userData);
-    setCurrentView('form');
+    // Notify the parent (CareerPortal) that login was successful
+    if (onLoginSuccess) onLoginSuccess(userData);
   };
 
   const handleFormSubmit = async (e) => {
@@ -41,6 +42,7 @@ const JobDetailView = ({ job, onBack }) => {
     // If user is already logged in, process direct submission
     if (user) {
       alert("Application submitted successfully with your profile!");
+      if (onAppliedSuccess) onAppliedSuccess(job.id);
       return;
     }
 
@@ -64,7 +66,10 @@ const JobDetailView = ({ job, onBack }) => {
       if (response.data.success) {
         setBackendToken(response.data.token);
         setIsPendingVerification(true);
+
+        if (onAppliedSuccess) onAppliedSuccess(job.id);
       }
+
     } catch (error) {
       const msg = error.response?.data?.message || "Something went wrong";
       alert(msg);
@@ -83,7 +88,7 @@ const JobDetailView = ({ job, onBack }) => {
 
   const removeFile = () => setSelectedFile(null);
 
-  // --- VIEW: PENDING VERIFICATION (UI from Second Code) ---
+  // --- VIEW: PENDING VERIFICATION ---
   if (isPendingVerification) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 text-center animate-in fade-in zoom-in duration-500">
@@ -94,7 +99,6 @@ const JobDetailView = ({ job, onBack }) => {
         <p className="text-gray-600 max-w-md leading-relaxed mb-4">
           We've sent a secure link to your email <b>{formData.emailAddress}</b>.
         </p>
-
 
         <button
           type="button"
@@ -107,21 +111,22 @@ const JobDetailView = ({ job, onBack }) => {
     );
   }
 
-  // --- VIEW: SET PASSWORD (UI from Second Code) ---
+  // --- VIEW: SET PASSWORD ---
   if (currentView === 'set-password') {
     return (
       <SetPassword
         token={backendToken}
         onPasswordSuccess={(finalData) => {
-          // Assuming backend returns user details after password is set
-          setUser(finalData || {
+          const userData = finalData || {
             name: formData.fullName,
             email: formData.emailAddress,
             phone: formData.phoneNumber,
             savedResumeName: selectedFile?.name
-          });
+          };
+          setUser(userData);
           setIsPendingVerification(false);
-          setCurrentView('form');
+          // Notify the parent so it switches back to job cards
+          if (onLoginSuccess) onLoginSuccess(userData);
         }}
       />
     );

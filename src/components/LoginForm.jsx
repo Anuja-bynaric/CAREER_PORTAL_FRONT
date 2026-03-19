@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ChevronLeft, Lock, Mail } from 'lucide-react';
 import axios from 'axios'; // Added missing import
 
 const LoginForm = ({ onBack, onLoginSuccess }) => {
+
+    const [user, setUser] = useState(null);
+    const [appliedJobIds, setAppliedJobIds] = useState([]);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -24,6 +28,12 @@ const LoginForm = ({ onBack, onLoginSuccess }) => {
             // Display exact error message from backend if available
             alert(error.response?.data?.message || "Login failed. Please check your credentials.");
         }
+    };
+
+    const handleLoginSuccess = (userData) => {
+        setUser(userData);
+        // Assuming backend returns an array of job IDs the user already applied for
+        setAppliedJobIds(userData.appliedJobIds || []);
     };
 
     return (
