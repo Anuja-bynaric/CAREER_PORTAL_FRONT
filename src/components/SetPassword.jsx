@@ -49,7 +49,7 @@ const SetPassword = ({ token: propToken, onPasswordSuccess }) => {
                     onPasswordSuccess(response.data.data);
                 } else {
                     // If it's a standalone page from an email, redirect after 3s
-                    setTimeout(() => navigate('/jobapplication'), 3000);
+                    setTimeout(() => navigate('/career'), 3000);
                 }
             }
         } catch (err) {
