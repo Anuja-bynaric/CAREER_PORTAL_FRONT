@@ -3,65 +3,66 @@ import { MapPin, Clock, ChevronLeft } from 'lucide-react';
 
 const JobSelectionGate = ({ job, onBack, onApplyClick, onSignInClick }) => {
     return (
-        <div className="min-h-screen bg-slate-50">
-            {/* Header Section - White/Red Theme */}
-            <div className="bg-white border-b border-gray-100 py-12 px-8 lg:px-20">
+        <div className="min-h-screen bg-slate-50 flex flex-col">
+            {/* Header Section */}
+            <div className="bg-white border-b border-slate-200 py-10 px-8 lg:px-20">
                 <div className="max-w-7xl mx-auto">
                     <button
                         onClick={onBack}
-                        className="flex items-center text-red-600 hover:text-red-700 mb-6 transition-colors text-xs font-bold uppercase tracking-wider"
+                        className="flex items-center text-slate-500 hover:text-red-600 mb-4 transition-colors text-[11px] font-medium uppercase tracking-widest"
                     >
                         <ChevronLeft size={14} className="mr-1" /> Back to Job List
                     </button>
 
-                    <h1 className="text-3xl font-bold mb-4 tracking-tight text-slate-900">{job.title}</h1>
+                    <h1 className="text-2xl font-bold mb-3 tracking-tight text-slate-800">{job.title}</h1>
 
-                    <div className="flex gap-6 text-slate-500 text-sm font-medium">
+                    <div className="flex gap-5 text-slate-500 text-xs font-normal">
                         <span className="flex items-center gap-1.5">
-                            <MapPin size={16} className="text-red-500" /> {job.location}
+                            <MapPin size={14} className="text-red-500" /> {job.location}
                         </span>
                         <span className="flex items-center gap-1.5">
-                            <Clock size={16} className="text-red-500" /> {job.type}
+                            <Clock size={14} className="text-red-500" /> {job.type}
                         </span>
                     </div>
                 </div>
             </div>
 
             {/* Selection Cards */}
-            <div className="max-w-5xl mx-auto px-6 py-8 grid md:grid-cols-2 gap-8">
+            <div className="max-w-4xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-6 flex-grow">
                 {/* Sign In Card */}
-                <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
-                    <h2 className="text-xl font-bold text-slate-800 mb-3">Already have an account?</h2>
-                    <p className="text-sm text-gray-500 mb-8 leading-relaxed max-w-[250px]">
+                <div className="bg-white p-10 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center text-center group hover:border-red-100 transition-all">
+                    <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mb-4 group-hover:bg-red-50 transition-colors">
+                        <div className="w-2 h-2 bg-slate-400 rounded-full group-hover:bg-red-400"></div>
+                    </div>
+                    <h2 className="text-lg font-semibold text-slate-800 mb-2">Already have an account?</h2>
+                    <p className="text-[13px] text-slate-500 mb-8 leading-relaxed">
                         Login to quickly apply using your saved profile and documents.
                     </p>
                     <button onClick={onSignInClick}
-                        className="w-full max-w-[240px] py-3 border border-red-600 text-red-600 font-bold rounded-lg hover:bg-red-50 transition-all text-sm uppercase tracking-wide">
+                        className="w-full py-2.5 border border-slate-200 text-slate-600 font-medium rounded-lg hover:border-red-600 hover:text-red-600 transition-all text-xs uppercase tracking-wider">
                         SIGN IN
                     </button>
                 </div>
 
                 {/* New Candidate Card */}
-                <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
-                    <h2 className="text-xl font-bold text-slate-800 mb-3">New Candidate?</h2>
-                    <p className="text-sm text-gray-500 mb-8 leading-relaxed max-w-[250px]">
+                <div className="bg-white p-10 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center text-center group hover:border-red-100 transition-all">
+                    <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mb-4 group-hover:bg-red-50 transition-colors">
+                        <div className="w-2 h-2 bg-slate-400 rounded-full group-hover:bg-red-400"></div>
+                    </div>
+                    <h2 className="text-lg font-semibold text-slate-800 mb-2">New Candidate?</h2>
+                    <p className="text-[13px] text-slate-500 mb-8 leading-relaxed">
                         Start a fresh application. It only takes a few minutes to get started.
                     </p>
                     <button
                         onClick={onApplyClick}
-                        className="w-full max-w-[240px] py-3 bg-red-600 text-white font-bold rounded-lg shadow-md shadow-red-100 hover:bg-red-700 transition-all text-sm uppercase tracking-wide"
+                        className="w-full py-2.5 bg-red-600 text-white font-medium rounded-lg shadow-sm hover:bg-red-700 transition-all text-xs uppercase tracking-wider"
                     >
                         APPLY NOW
                     </button>
                 </div>
             </div>
-            <footer className="w-full bg-black text-white/70 py-12 mt-20">
-                <div className="w-full px-4 text-center">
-                    <p className="text-sm md:text-base tracking-wider">
-                        © 2022 Bynaric All Rights Reserved. [wps_visitor_counter]
-                    </p>
-                </div>
-            </footer>
+
+            {/* Local footer removed as it is now handled by App.jsx */}
         </div>
     );
 };

@@ -38,33 +38,33 @@ const LoginForm = ({ onBack, onLoginSuccess }) => {
 
     return (
         <div className="min-h-[60vh] flex items-center justify-center px-6 py-6">
-            <div className="w-full max-w-md bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+            <div className="w-full max-w-sm bg-white p-6 rounded-3xl shadow-xl border border-gray-100">
 
                 {/* Back Button */}
                 <button
                     onClick={onBack}
-                    className="flex items-center text-red-600 font-bold mb-6 text-sm hover:underline"
+                    className="flex items-center text-red-600 font-bold mb-4 text-[12px] hover:underline"
                 >
-                    <ChevronLeft size={18} /> Back
+                    <ChevronLeft size={14} /> Back
                 </button>
 
                 {/* Form Title */}
-                <h2 className="text-2xl font-bold text-slate-900 mb-2">Login</h2>
-                <p className="text-gray-500 mb-8 text-sm">Please enter your details to sign in.</p>
+                <h2 className="text-xl font-bold text-slate-900 mb-1">Login</h2>
+                <p className="text-gray-400 mb-6 text-[11px]">Please enter your details to sign in.</p>
 
                 {/* Login Form */}
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-3">
 
                     {/* Email Field */}
                     <div>
-                        <label className="block text-sm font-bold text-gray-700 mb-1">
+                        <label className="block text-[11px] font-bold text-gray-600 mb-1 uppercase tracking-tight">
                             Email Address
                         </label>
                         <div className="relative">
-                            <Mail className="absolute left-3 top-4 text-gray-400" size={18} />
+                            <Mail className="absolute left-3 top-3 text-gray-400" size={14} />
                             <input
                                 type="email"
-                                className="w-full pl-10 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all"
+                                className="w-full pl-9 p-2.5 text-[12px] border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all"
                                 placeholder="Email Address"
                                 required
                             />
@@ -73,14 +73,14 @@ const LoginForm = ({ onBack, onLoginSuccess }) => {
 
                     {/* Password Field */}
                     <div>
-                        <label className="block text-sm font-bold text-gray-700 mb-1">
+                        <label className="block text-[11px] font-bold text-gray-600 mb-1 uppercase tracking-tight">
                             Password
                         </label>
                         <div className="relative">
-                            <Lock className="absolute left-3 top-4 text-gray-400" size={18} />
+                            <Lock className="absolute left-3 top-3 text-gray-400" size={14} />
                             <input
                                 type="password"
-                                className="w-full pl-10 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all"
+                                className="w-full pl-9 p-2.5 text-[12px] border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all"
                                 placeholder="Password"
                                 required
                             />
@@ -90,14 +90,14 @@ const LoginForm = ({ onBack, onLoginSuccess }) => {
                     {/* Submit Button */}
                     <button
                         type="submit"
-                        className="w-full bg-red-600 text-white font-bold py-3 rounded-xl hover:bg-red-700 active:scale-95 transition-all mt-4 shadow-lg shadow-red-100"
+                        className="w-full bg-red-600 text-white font-bold py-2.5 rounded-xl hover:bg-red-700 active:scale-95 transition-all mt-3 shadow-lg shadow-red-100 text-[12px] tracking-wide"
                     >
                         SIGN IN
                     </button>
 
                     {/* Optional: Forgot Password link */}
-                    <div className="text-center mt-4">
-                        <button type="button" className="text-xs text-gray-400 hover:text-red-500 transition-colors">
+                    <div className="text-center mt-3">
+                        <button type="button" className="text-[10px] text-gray-400 hover:text-red-500 transition-colors">
                             Forgot your password?
                         </button>
                     </div>

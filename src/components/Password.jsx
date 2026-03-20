@@ -3,7 +3,7 @@ import { Lock, Eye, EyeOff, CheckCircle2, Mail, KeyRound } from 'lucide-react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-const SetPassword = ({ token: propToken, onPasswordSuccess }) => {
+const Password = ({ token: propToken, onPasswordSuccess }) => {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
 
@@ -133,4 +133,4 @@ const SetPassword = ({ token: propToken, onPasswordSuccess }) => {
     );
 };
 
-export default SetPassword;
+export default Password;

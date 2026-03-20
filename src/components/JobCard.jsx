@@ -2,30 +2,42 @@ import React from 'react';
 
 const JobCard = ({ location, title, exp, type, description, onApply, isApplied }) => {
   return (
-    <div className={`bg-white p-5 border shadow-sm transition-all group border-l-4 mb-6 ${isApplied
-        ? "border-l-green-500 border-gray-100"
-        : "border-l-transparent border-gray-100 hover:shadow-xl hover:border-l-red-600"
+    <div className={`bg-white p-6 border shadow-sm transition-all group border-l-4 mb-5 rounded-r-xl ${isApplied
+      ? "border-l-green-500 border-gray-100"
+      : "border-l-transparent border-gray-100 hover:shadow-md hover:border-l-red-600"
       }`}>
       <div className="flex justify-between items-start">
-        <div>
-          <span className="text-[10px] font-semibold text-red-600 uppercase tracking-widest">{location}</span>
-          <h3 className="text-2xl font-semibold mt-1 group-hover:text-red-600 transition">{title}</h3>
-          <div className="flex gap-4 mt-4">
-            <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">{exp}</span>
-            <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">{type}</span>
+        <div className="flex-1">
+          <span className="text-[10px] font-medium text-red-600 uppercase tracking-widest">{location}</span>
+          {/* Decreased font size from 2xl to lg and weight to medium */}
+          <h3 className="text-lg font-medium mt-1 text-slate-800 group-hover:text-red-600 transition tracking-tight">
+            {title}
+          </h3>
+          <div className="flex gap-3 mt-3">
+            {/* Decreased badge text to xs */}
+            <span className="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 px-3 py-1 rounded-full font-medium">
+              {exp}
+            </span>
+            <span className="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 px-3 py-1 rounded-full font-medium">
+              {type}
+            </span>
           </div>
         </div>
+
+        {/* Enhanced button with smaller, cleaner font */}
         <button
-          onClick={isApplied ? null : onApply} // Disable click if applied
-          className={`px-6 py-3 rounded-xl transition font-bold ${isApplied
-              ? "bg-green-100 text-green-700 cursor-default"
-              : "bg-slate-100 group-hover:bg-red-600 group-hover:text-white"
+          onClick={isApplied ? null : onApply}
+          className={`px-5 py-2 rounded-lg transition-all text-xs font-medium shadow-sm active:scale-95 ${isApplied
+            ? "bg-green-50 text-green-600 border border-green-100 cursor-default"
+            : "bg-white border border-slate-200 text-slate-600 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600"
             }`}
         >
           {isApplied ? "Applied" : "Apply Now"}
         </button>
       </div>
-      <p className="mt-6 text-gray-600 line-clamp-2 leading-relaxed ">
+
+      {/* Decreased description font and weight */}
+      <p className="mt-4 text-slate-500 text-xs font-normal line-clamp-2 leading-relaxed italic">
         "{description}"
       </p>
     </div>

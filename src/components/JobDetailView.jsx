@@ -4,7 +4,8 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import JobSelectionGate from './JobSelection.jsx';
 import LoginForm from './LoginForm.jsx';
-import SetPassword from './SetPassword.Jsx';
+import Password from './Password.jsx';
+import { useParams } from 'react-router-dom';
 
 const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: initialUser }) => {
   const navigate = useNavigate();
@@ -67,7 +68,6 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
         setBackendToken(response.data.token);
         setIsPendingVerification(true);
 
-        if (onAppliedSuccess) onAppliedSuccess(job.id);
       }
 
     } catch (error) {
@@ -93,19 +93,19 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 text-center animate-in fade-in zoom-in duration-500">
         <div className="bg-red-50 p-8 rounded-full mb-6">
-          <Mail size={60} className="text-red-600 animate-pulse" />
+          <Mail size={40} className="text-red-600 animate-pulse" />
         </div>
-        <h2 className="text-3xl font-bold text-slate-900 mb-4">Verify Your Email</h2>
-        <p className="text-gray-600 max-w-md leading-relaxed mb-4">
+        <h2 className="text-2xl font-bold text-slate-900 mb-4">Verify Your Email</h2>
+        <p className="text-gray-500 text-sm max-w-md leading-relaxed mb-4">
           We've sent a secure link to your email <b>{formData.emailAddress}</b>.
         </p>
 
         <button
           type="button"
           onClick={() => { setIsPendingVerification(false); setCurrentView('form'); }}
-          className="text-red-600 font-bold hover:underline flex items-center gap-2 mx-auto"
+          className="text-red-600 text-xs font-bold hover:underline flex items-center gap-2 mx-auto"
         >
-          <ChevronLeft size={18} /> Back to Form
+          <ChevronLeft size={16} /> Back to Form
         </button>
       </div>
     );
@@ -114,7 +114,7 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
   // --- VIEW: SET PASSWORD ---
   if (currentView === 'set-password') {
     return (
-      <SetPassword
+      <Password
         token={backendToken}
         onPasswordSuccess={(finalData) => {
           const userData = finalData || {
@@ -127,6 +127,9 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
           setIsPendingVerification(false);
           // Notify the parent so it switches back to job cards
           if (onLoginSuccess) onLoginSuccess(userData);
+          if (onAppliedSuccess) onAppliedSuccess(job.id);
+
+          navigate('/career');
         }}
       />
     );
@@ -150,7 +153,7 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
       <div className="min-h-screen flex flex-col bg-slate-50">
         <LoginForm onBack={() => setCurrentView('selection')} onLoginSuccess={handleLoginSuccess} />
         <footer className="w-full bg-black text-white/70 py-12 mt-20 text-center">
-          <p className="text-sm tracking-wider">© 2022 Bynaric All Rights Reserved.</p>
+          <p className="text-xs tracking-wider">© 2022 Bynaric All Rights Reserved.</p>
         </footer>
       </div>
     );
@@ -161,29 +164,29 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
     <div className="mx-auto py-2 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <button
         onClick={onBack}
-        className="flex items-center ml-8 text-red-600 font-bold mb-8 hover:gap-2 transition-all"
+        className="flex items-center ml-8 text-red-600 font-bold mb-8 text-[12px] hover:gap-2 transition-all uppercase tracking-wider"
       >
-        <ChevronLeft size={20} /> Back to Openings
+        <ChevronLeft size={16} /> Back to Openings
       </button>
 
       <div className="max-w-7xl mx-10 grid lg:grid-cols-2 gap-16 items-start">
         {/* LEFT: JOB INFO */}
         <div className="space-y-8">
           <div>
-            <h3 className="text-3xl font-bold text-slate-900 mb-4">{job.title}</h3>
-            <div className="flex flex-wrap gap-4 text-gray-600 font-medium">
-              <span className="flex items-center gap-1"><MapPin size={18} /> {job.location}</span>
-              <span className="flex items-center gap-1"><Briefcase size={18} /> {job.exp}</span>
-              <span className="flex items-center gap-1"><Clock size={18} /> {job.type}</span>
+            <h3 className="text-2xl font-bold text-slate-900 mb-4">{job.title}</h3>
+            <div className="flex flex-wrap gap-4 text-gray-500 font-medium text-xs uppercase tracking-tight">
+              <span className="flex items-center gap-1"><MapPin size={16} /> {job.location}</span>
+              <span className="flex items-center gap-1"><Briefcase size={16} /> {job.exp}</span>
+              <span className="flex items-center gap-1"><Clock size={16} /> {job.type}</span>
             </div>
           </div>
 
           <div className="prose prose-slate max-w-none">
-            <h3 className="text-xl font-bold text-slate-800">Job Description</h3>
-            <p className="text-gray-600 leading-relaxed whitespace-pre-line">{job.description}</p>
+            <h3 className="text-base font-bold text-slate-800">Job Description</h3>
+            <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line">{job.description}</p>
 
-            <h3 className="text-xl font-bold text-slate-800 mt-8">What You'll Do</h3>
-            <ul className="list-disc pl-5 space-y-2 text-gray-600">
+            <h3 className="text-base font-bold text-slate-800 mt-8">What You'll Do</h3>
+            <ul className="list-disc pl-5 space-y-2 text-gray-600 text-sm">
               <li>Collaborate with cross-functional teams to define and ship new features.</li>
               <li>Ensure the performance, quality, and responsiveness of applications.</li>
               <li>Apply best practices in software development and use the latest technology.</li>
@@ -194,14 +197,14 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
         {/* RIGHT: APPLICATION FORM */}
         <div className="lg:col-span-1">
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 sticky top-8">
-            <h3 className="text-2xl font-bold text-slate-900 mb-6 text-center">Apply for this position</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-6 text-center">Apply for this position</h3>
             <form onSubmit={handleFormSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-1">Full Name *</label>
+                <label className="block text-[11px] font-bold text-gray-600 mb-1 uppercase tracking-tight">Full Name *</label>
                 <input
                   type="text"
                   name="fullName"
-                  className="w-full p-3 border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none rounded-xl"
+                  className="w-full p-2.5 text-xs border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none rounded-xl"
                   placeholder="Full Name"
                   value={user ? user.name : formData.fullName}
                   onChange={handleInputChange}
@@ -210,11 +213,11 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-1">Email Address *</label>
+                <label className="block text-[11px] font-bold text-gray-600 mb-1 uppercase tracking-tight">Email Address *</label>
                 <input
                   type="email"
                   name="emailAddress"
-                  className="w-full p-3 border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none rounded-xl"
+                  className="w-full p-2.5 text-xs border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none rounded-xl"
                   placeholder="Email Address"
                   value={user ? user.email : formData.emailAddress}
                   onChange={handleInputChange}
@@ -223,11 +226,11 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-1">Phone Number *</label>
+                <label className="block text-[11px] font-bold text-gray-600 mb-1 uppercase tracking-tight">Phone Number *</label>
                 <input
                   type="tel"
                   name="phoneNumber"
-                  className="w-full p-3 border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none rounded-xl"
+                  className="w-full p-2.5 text-xs border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none rounded-xl"
                   placeholder="Phone Number"
                   value={user ? user.phone : formData.phoneNumber}
                   onChange={handleInputChange}
@@ -236,12 +239,12 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
               </div>
 
               <div className="max-w-full">
-                <label className="block text-sm font-bold text-gray-700 mb-1">Resume/CV *</label>
+                <label className="block text-[11px] font-bold text-gray-600 mb-1 uppercase tracking-tight">Resume/CV *</label>
                 {user?.savedResumeName && !selectedFile ? (
                   <div className="flex items-center justify-between p-2 bg-blue-50 border border-blue-100 rounded-xl">
                     <div className="flex items-center gap-2 overflow-hidden">
-                      <FileText className="text-blue-600 flex-shrink-0" size={16} />
-                      <span className="text-xs font-medium text-gray-700 truncate">Using saved: {user.savedResumeName}</span>
+                      <FileText className="text-blue-600 flex-shrink-0" size={14} />
+                      <span className="text-[10px] font-medium text-gray-700 truncate">Using saved: {user.savedResumeName}</span>
                     </div>
                     <label className="group cursor-pointer">
                       <input type="file" className="hidden" accept=".pdf,.doc,.docx" onChange={handleFileChange} />
@@ -252,18 +255,18 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
                   <label className="group cursor-pointer">
                     <input type="file" className="hidden" accept=".pdf,.doc,.docx" onChange={handleFileChange} />
                     <div className="border-2 border-dashed border-gray-200 rounded-xl p-3 text-center bg-gray-50 group-hover:border-red-500 group-hover:bg-red-50/30 transition-all duration-300">
-                      <UploadCloud size={18} className="mx-auto text-gray-400 group-hover:text-red-500 mb-1" />
-                      <p className="text-xs font-semibold text-gray-700">Click to upload</p>
+                      <UploadCloud size={16} className="mx-auto text-gray-400 group-hover:text-red-500 mb-1" />
+                      <p className="text-[10px] font-semibold text-gray-700">Click to upload</p>
                     </div>
                   </label>
                 ) : (
                   <div className="flex items-center justify-between p-2 bg-red-50 border border-red-100 rounded-xl">
                     <div className="flex items-center gap-2 overflow-hidden">
-                      <FileText className="text-red-600 flex-shrink-0" size={16} />
-                      <span className="text-xs font-medium text-gray-700 truncate">{selectedFile.name}</span>
+                      <FileText className="text-red-600 flex-shrink-0" size={14} />
+                      <span className="text-[10px] font-medium text-gray-700 truncate">{selectedFile.name}</span>
                     </div>
                     <button type="button" onClick={removeFile} className="text-red-600 p-1 hover:bg-red-200 rounded-full">
-                      <X size={14} />
+                      <X size={12} />
                     </button>
                   </div>
                 )}
@@ -275,10 +278,10 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
                   name="consentGiven"
                   checked={formData.consentGiven}
                   onChange={handleInputChange}
-                  className="mt-1 h-4 w-4 text-red-600 focus:ring-red-500 cursor-pointer"
+                  className="mt-1 h-3.5 w-3.5 text-red-600 focus:ring-red-500 cursor-pointer"
                   required
                 />
-                <label className="text-xs text-gray-600 leading-tight">
+                <label className="text-[10px] text-gray-500 leading-tight">
                   By using this form you agree with the storage and handling of your data. <span className="text-red-500">*</span>
                 </label>
               </div>
@@ -286,9 +289,9 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full max-w-[200px] mx-auto bg-red-600 text-white font-semibold py-3 rounded-xl shadow-lg hover:bg-red-700 transition flex items-center justify-center gap-2 mt-6 disabled:bg-gray-400"
+                className="w-full max-w-[180px] mx-auto bg-red-600 text-white font-bold py-2.5 rounded-xl shadow-lg hover:bg-red-700 transition flex items-center justify-center gap-2 mt-6 disabled:bg-gray-400 text-xs tracking-wider"
               >
-                {loading ? "SENDING..." : "SUBMIT"} <Send size={18} />
+                {loading ? "SENDING..." : "SUBMIT"} <Send size={16} />
               </button>
             </form>
           </div>
@@ -296,7 +299,7 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
       </div>
 
       <footer className="w-full bg-black text-white/70 py-12 mt-20 text-center">
-        <p className="text-sm tracking-wider">© 2022 Bynaric All Rights Reserved.</p>
+        <p className="text-xs tracking-wider">© 2022 Bynaric All Rights Reserved. [wps_visitor_counter]</p>
       </footer>
     </div>
   );

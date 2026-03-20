@@ -5,6 +5,7 @@ import JobCard from './JobCard';
 import CompanyInfo from './CompanyInfo';
 import Footer from './Footer';
 import JobDetailView from './JobDetailView';
+import { useNavigate } from 'react-router-dom';
 
 const slides = ["/assets/teamPhoto.JPG", "/assets/image2.JPG", "/assets/photo.jpg"];
 
@@ -70,6 +71,8 @@ const CareerPortal = () => {
   const [filteredJobs, setFilteredJobs] = useState([]);
   const [appliedJobIds, setAppliedJobIds] = useState([]);
 
+  const navigate = useNavigate();
+
   const fetchAllJobs = async () => {
     setLoading(true);
     try {
@@ -115,6 +118,8 @@ const CareerPortal = () => {
 
   const handleSelectJob = (job) => {
     setSelectedJob(job);
+
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
