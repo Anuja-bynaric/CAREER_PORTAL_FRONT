@@ -16,7 +16,7 @@ const LoginForm = ({ onBack, onLoginSuccess }) => {
 
         try {
             const response = await axios.post('http://localhost:5000/user/login', {
-                emailAddress: email,
+                email: email,
                 password: password
             });
 

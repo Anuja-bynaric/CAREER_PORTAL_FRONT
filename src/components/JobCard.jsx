@@ -26,10 +26,12 @@ const JobCard = ({ location, title, exp, type, description, onApply, isApplied }
 
         {/* Enhanced button with smaller, cleaner font */}
         <button
-          onClick={isApplied ? null : onApply}
+          // Using disabled={isApplied} is cleaner than isApplied ? null : onApply
+          onClick={onApply}
+          disabled={isApplied}
           className={`px-5 py-2 rounded-lg transition-all text-xs font-medium shadow-sm active:scale-95 ${isApplied
-            ? "bg-green-50 text-green-600 border border-green-100 cursor-default"
-            : "bg-white border border-slate-200 text-slate-600 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600"
+              ? "bg-green-50 text-green-600 border border-green-100 cursor-default"
+              : "bg-white border border-slate-200 text-slate-600 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600"
             }`}
         >
           {isApplied ? "Applied" : "Apply Now"}

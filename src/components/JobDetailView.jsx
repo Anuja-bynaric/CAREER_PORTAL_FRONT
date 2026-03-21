@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MapPin, Briefcase, Clock, ChevronLeft, Send, UploadCloud, FileText, X, Mail } from 'lucide-react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -6,15 +6,35 @@ import JobSelectionGate from './JobSelection.jsx';
 import LoginForm from './LoginForm.jsx';
 import Password from './Password.jsx';
 import { useParams } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import { clearApplicationSession } from '../redux/ApplicationSlice';
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: initialUser }) => {
   const navigate = useNavigate();
+
+  const reduxToken = useSelector((state) => state.application.appToken);
+
   const [selectedFile, setSelectedFile] = useState(null);
-  const [currentView, setCurrentView] = useState(initialUser ? 'form' : 'selection');
+  const [currentView, setCurrentView] = useState('selection');
+  //const [user, setUser] = useState(initialUser || (reduxToken ? { name: 'Returning Applicant' } : null));
   const [user, setUser] = useState(initialUser);
   const [isPendingVerification, setIsPendingVerification] = useState(false);
   const [loading, setLoading] = useState(false);
   const [backendToken, setBackendToken] = useState(null);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    // If there is NO user logged in, reset to selection gate
+    if (!user) {
+      dispatch(clearApplicationSession());
+      setCurrentView('selection');
+    } else {
+      // If user IS logged in, skip the gate and go to the form
+      setCurrentView('form');
+    }
+  }, [dispatch, job.id, user]);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -22,6 +42,9 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
     phoneNumber: '',
     consentGiven: false
   });
+
+
+
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -40,7 +63,6 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
   const handleFormSubmit = async (e) => {
     e.preventDefault();
 
-    // If user is already logged in, process direct submission
     if (user) {
       alert("Application submitted successfully with your profile!");
       if (onAppliedSuccess) onAppliedSuccess(job.id);
@@ -58,20 +80,27 @@ const JobDetailView = ({ job, onBack, onLoginSuccess, onAppliedSuccess, user: in
       data.append('fullName', formData.fullName);
       data.append('emailAddress', formData.emailAddress);
       data.append('phoneNumber', formData.phoneNumber);
-      data.append('jobId', job.id || 1);
-      data.append('consentGiven', formData.consentGiven);
+      // Ensure jobId is a string/number as expected by your backend types
+      data.append('jobId', String(job.id || 1));
+      data.append('consentGiven', String(formData.consentGiven));
       data.append('resume', selectedFile);
 
-      const response = await axios.post('http://localhost:5000/user/applyJob', data);
+      // CHANGE: Use /user/applyJob to match your backend route
+      const response = await axios.post(`${API_BASE_URL}/user/applyJob`, data, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        // ADD THIS: Send the Redux token if it exists
+        'Authorization': reduxToken ? `Bearer ${reduxToken}` : ''
+      });
 
       if (response.data.success) {
         setBackendToken(response.data.token);
         setIsPendingVerification(true);
-
       }
 
     } catch (error) {
+      // Improved error logging to see exactly what the backend says
       const msg = error.response?.data?.message || "Something went wrong";
+      console.error("Submission Error:", error.response?.data);
       alert(msg);
     } finally {
       setLoading(false);

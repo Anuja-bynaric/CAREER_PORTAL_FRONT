@@ -6,6 +6,7 @@ import CompanyInfo from './CompanyInfo';
 import Footer from './Footer';
 import JobDetailView from './JobDetailView';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 const slides = ["/assets/teamPhoto.JPG", "/assets/image2.JPG", "/assets/photo.jpg"];
 
@@ -72,11 +73,12 @@ const CareerPortal = () => {
   const [appliedJobIds, setAppliedJobIds] = useState([]);
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const fetchAllJobs = async () => {
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:5000/admin/all');
+      const response = await axios.get('http://localhost:5000/admin/all/jobs');
       if (response.data.success) {
         setFilteredJobs(response.data.data);
       }
@@ -123,6 +125,18 @@ const CareerPortal = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleLogout = () => {
+    // 1. Clear local states
+    setUser(null);
+    setAppliedJobIds([]); // This removes the "Applied" badges from the list
+
+    // 2. Clear Redux (using the same dispatch you used in JobDetailView)
+    // dispatch(clearApplicationSession()); 
+
+    // 3. Optional: Reset search or scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen font-sans text-gray-900 bg-white relative">
       <div className="relative z-10">
@@ -158,8 +172,7 @@ const CareerPortal = () => {
                       Work with <span className="text-red-600">Bynaric</span>
                     </h1>
                     <p className="text-gray-600 text-md md:text-lg max-w-2xl mx-auto font-medium">
-                      We help companies reach their full potential. Explore opportunities in <br />
-                      <span className="text-red-600">Tech, Marketing, and AI.</span>
+                      Join a team that turns ambition into impact through technology and innovation.
                     </p>
                   </div>
                 </div>
@@ -206,7 +219,7 @@ const CareerPortal = () => {
                 <ApplicationHistoryTable
                   applications={user.applications}
                   userName={user.name}
-                  onLogout={() => setUser(null)}
+                  onLogout={handleLogout}
                 />
               )}
 
