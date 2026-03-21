@@ -1,3 +1,4 @@
+// ApplicationSlice.js
 import { createSlice } from '@reduxjs/toolkit';
 
 const applicationSlice = createSlice({
@@ -8,6 +9,8 @@ const applicationSlice = createSlice({
     },
     reducers: {
         setApplicationSession: (state, action) => {
+            // Log this to see if it's actually getting the token
+            console.log("Redux Setting Token:", action.payload);
             state.appToken = action.payload;
             state.isVerified = true;
         },

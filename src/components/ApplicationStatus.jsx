@@ -30,8 +30,25 @@ const ApplicationStatus = ({ applications }) => {
                         {applications.map((app, index) => (
                             <tr key={index} className="hover:bg-gray-50/50 transition-colors">
                                 <td className="px-5 py-3.5 font-bold text-slate-800 text-[12px]">{app.jobTitle}</td>
+
                                 <td className="px-5 py-3.5 text-gray-500 text-[11px]">
-                                    {new Date(app.appliedDate).toLocaleDateString('en-GB')}
+                                    {(() => {
+                                        // Specifically look for 'applied_at' from your database
+                                        const rawDate = app.appliedAt || app.applied_at || app.createdAt || app.created_at;
+
+                                        if (!rawDate) return "NA";
+
+                                        const dateObj = new Date(rawDate);
+
+                                        // If the date is valid, format it. If not, show a fallback.
+                                        return isNaN(dateObj.getTime())
+                                            ? "Invalid Format"
+                                            : dateObj.toLocaleDateString('en-GB', {
+                                                day: '2-digit',
+                                                month: 'short',
+                                                year: 'numeric'
+                                            });
+                                    })()}
                                 </td>
                                 <td className="px-5 py-3.5">
                                     <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-tighter ${getStatusColor(app.status)}`}>

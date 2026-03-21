@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Lock, Eye, EyeOff, CheckCircle2, Mail, KeyRound } from 'lucide-react';
+import { Lock, Eye, EyeOff, CheckCircle2, Mail, KeyRound, LayoutDashboard } from 'lucide-react'; // Added LayoutDashboard
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setApplicationSession } from '../redux/ApplicationSlice';
@@ -17,7 +17,6 @@ const Password = ({ token: propToken, onPasswordSuccess }) => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
-    // CRITICAL: Ensure we are grabbing the token correctly
     const tokenFromUrl = searchParams.get('token');
     const token = propToken || tokenFromUrl;
     const email = searchParams.get('email');
@@ -39,25 +38,38 @@ const Password = ({ token: propToken, onPasswordSuccess }) => {
         setLoading(true);
 
         try {
-            // Check your backend: does it expect { token, password } or { authToken, password }?
             const response = await axios.post('http://localhost:5000/user/finalize-application', {
                 token: token,
                 password: password
             });
 
             if (response.data.success) {
-                // Save to Redux (RAM)
-                dispatch(setApplicationSession(token));
+                // 1. Get the NEW login token and user data from the response
+                const newUserToken = response.data.token; // Check if your backend sends this
+                const userData = response.data.data;
+
+                // 2. Save the NEW token to Redux
+                // If the backend doesn't send a new one, use 'token' as fallback
+                dispatch(setApplicationSession(newUserToken || token));
+
+                // 3. Backup to localStorage so other tabs/refreshes see it
+                localStorage.setItem('token', newUserToken || token);
+
                 setIsSubmitted(true);
 
-                if (onPasswordSuccess) {
-                    onPasswordSuccess(response.data.data);
-                } else {
-                    setTimeout(() => navigate('/career'), 2000);
-                }
+                setTimeout(() => {
+                    if (onPasswordSuccess) {
+                        // Pass the full data back to JobDetailView
+                        onPasswordSuccess({
+                            user: userData,
+                            token: newUserToken || token
+                        });
+                    }
+                    navigate('/dashboard');
+                }, 3000);
+
             }
         } catch (err) {
-            // Log the actual server response to see WHY it's a 400
             console.error("Backend Error Detail:", err.response?.data);
             setError(err.response?.data?.error || "Invalid token or session expired.");
         } finally {
@@ -65,13 +77,19 @@ const Password = ({ token: propToken, onPasswordSuccess }) => {
         }
     };
 
+    // --- MODIFIED SUCCESS VIEW ---
     if (isSubmitted) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50">
-                <div className="w-full max-w-sm bg-white p-8 rounded-3xl shadow-xl text-center">
-                    <CheckCircle2 className="text-green-500 mx-auto mb-4" size={48} />
-                    <h2 className="text-xl font-bold">Password Set Successfully!</h2>
-                    <p className="text-gray-500 text-sm mt-2">Updating your application session...</p>
+                <div className="w-full max-w-md bg-white p-10 rounded-3xl shadow-xl text-center animate-in fade-in zoom-in duration-500">
+                    <div className="bg-green-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <CheckCircle2 className="text-green-500" size={48} />
+                    </div>
+                    <h2 className="text-2xl font-bold text-slate-900">Application Submitted!</h2>
+                    <p className="text-gray-500 mt-3 text-sm leading-relaxed">
+                        Your account is created successfully!
+                    </p>
+
                 </div>
             </div>
         );
